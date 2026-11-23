@@ -246,3 +246,33 @@ at or below standard augmentation; the most likely outcomes are the middle row o
 **Test-set use.** The Mini-DDSM test set has now served the main analysis, A1, A2, B and C. Its
 patients also took part in the cross-validation of arXiv versions 1 and 2 (thumbnail release). It
 is called the holdout of this revision, not an untouched test set.
+
+### Addendum C, Step 1 outcome (recorded 23 November 2026, after Step 1 and before any Step 2 run)
+Repository state of the registered plan: tag `prereg-v6`, commit 0394a378e79a3889ebb7d623ccfb27d19945395f
+(tagged on 20 November 2026 a few minutes after the OSF registration was submitted; no run in between).
+
+**C1, learning rate** (mean breast-level development AUC, folds 0-3, 30 epochs, standard augmentation):
+EfficientNet-B0 0.8272 at 1e-4 and 0.8271 at 2e-4 (tie within 0.002, so the lower rate): **1e-4**.
+ResNet-50 0.8324 at 2e-4 and 0.8272 at 1e-4: **2e-4**.
+
+**C2, length** (mean development AUC, folds 0-1, separate 30- and 50-epoch runs):
+
+| Backbone | Arm | 30 epochs | 50 epochs | Gain |
+|---|---|---|---|---|
+| EfficientNet-B0 | Standard | 0.8257 | 0.8332 | +0.0074 |
+| EfficientNet-B0 | ROI crop | 0.8262 | 0.8237 | -0.0026 |
+| EfficientNet-B0 | Random crop | 0.8304 | 0.8241 | -0.0062 |
+| EfficientNet-B0 | Central random box | 0.8389 | 0.8235 | -0.0154 |
+| ResNet-50 | Standard | 0.8368 | 0.8277 | -0.0091 |
+| ResNet-50 | ROI crop | 0.8506 | 0.8351 | -0.0155 |
+| ResNet-50 | Random crop | 0.8526 | 0.8403 | -0.0123 |
+| ResNet-50 | Central random box | 0.8468 | 0.8333 | -0.0135 |
+
+By the registered rule: EfficientNet-B0 **50 epochs** (standard augmentation gained 0.005 or more; no arm
+gained 0.01 or more, so the comparison is not reclassified as a longer-budget comparison); ResNet-50
+**30 epochs** (no arm gained).
+
+**Samples.** S* = chosen epochs x mean development-fold training size (4,679.3 images): 233,963 for
+EfficientNet-B0 and 140,378 for ResNet-50. Step 2 lengths: Mini-DDSM EfficientNet-B0 50 epochs and
+ResNet-50 30 epochs; CMMD ResNet-50 ceil(140,378 / samples per epoch) epochs per fold (about 48).
+Nothing else in addendum C changes.
