@@ -169,6 +169,8 @@ python -m roimammo.whitecheck --data-dir data/miniddsm --workers 8       # lesio
 
 ## 12. Addendum C: training to convergence (`prereg-v6`, OSF)
 
+Registered on OSF: https://osf.io/un4bg
+
 Registered before any of its runs (ANALYSIS_PLAN.md, addendum C). Runs carry `--study convergence`
 and the name suffix `_conv`; the earlier analyses ignore them.
 

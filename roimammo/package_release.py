@@ -35,9 +35,10 @@ Contents (paths relative to the repository root):
   runs/<run>/preds_epNN.csv   development runs: predictions after each epoch
   runs/<run>/log.csv          training log; config.json: run settings; env.json: software versions
   results/                    all result tables (main analysis, addendum A in results/addendum,
-                              addendum B in results/control, review checks in results/labelaudit,
-                              cropreplay, foldcheck, foldcheck_main, reanalysis, boxsize,
-                              subsetcheck, losstable, whitecheck)
+                              addendum B in results/control, addendum C (registered on OSF,
+                              doi:10.17605/OSF.IO/UN4BG) in results/convergence, review checks in
+                              results/labelaudit, cropreplay, foldcheck, foldcheck_main,
+                              reanalysis, boxsize, subsetcheck, losstable, whitecheck)
   MANIFEST.tsv                path, size and SHA-256 of every file
 
 The splits, excluded patients and images, ROI banks and quality-control files are in the code
@@ -48,6 +49,7 @@ To reproduce the tables without training: clone the code at tag v{version}, unzi
 repository root, and run for example
     python -m roimammo.analyze final --level breast
     python -m roimammo.analyze final --study all --out results/addendum
+    python -m roimammo.convergence analyze --workers 8
 Runs: {n_runs}; files: {n_files}.
 """
 
